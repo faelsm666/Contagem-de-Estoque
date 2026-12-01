@@ -1,0 +1,345 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated warehouse operator profile",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "activeWorkspaceId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "activeWorkspaceId", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Inventory warehouse workspace container",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "ownerId", "createdAt", "updatedAt"]
+    },
+    "CatalogAddress": {
+      "title": "CatalogAddress",
+      "description": "Predefined warehouse storage bin/address code",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-_]+$"
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "workspaceOwnerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "zone", "description", "active", "workspaceOwnerId", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "CatalogProduct": {
+      "title": "CatalogProduct",
+      "description": "Predefined product master record with SKU and barcode",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-_]+$"
+        },
+        "barcode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9\\-_]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["UN", "CX", "KG", "PC", "LT", "MT"]
+        },
+        "expectedQty": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "workspaceOwnerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sku", "barcode", "description", "category", "unit", "expectedQty", "active", "workspaceOwnerId", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "CatalogLot": {
+      "title": "CatalogLot",
+      "description": "Predefined product lot/batch with expiry metadata",
+      "type": "object",
+      "properties": {
+        "lotCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-_]+$"
+        },
+        "productSku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-_]+$"
+        },
+        "expiryDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "quarantine", "expired"]
+        },
+        "workspaceOwnerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["lotCode", "productSku", "expiryDate", "status", "workspaceOwnerId", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "InventoryCount": {
+      "title": "InventoryCount",
+      "description": "Validated inventory count record synced from device",
+      "type": "object",
+      "properties": {
+        "localId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "addressCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-_]+$"
+        },
+        "productSku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-_]+$"
+        },
+        "productDescription": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "barcode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9\\-_]+$"
+        },
+        "lotCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-_]+$"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["UN", "CX", "KG", "PC", "LT", "MT"]
+        },
+        "countedByName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "countedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "countedAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "adjusted"]
+        },
+        "workspaceOwnerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "localId",
+        "addressCode",
+        "productSku",
+        "productDescription",
+        "barcode",
+        "lotCode",
+        "quantity",
+        "unit",
+        "countedByName",
+        "countedByUid",
+        "countedAtIso",
+        "notes",
+        "status",
+        "workspaceOwnerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile containing PII (email) strictly restricted to owner"
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Warehouse workspace owned by an authenticated user"
+    },
+    "/workspaces/{workspaceId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/CatalogAddress" },
+      "description": "Predefined warehouse storage addresses"
+    },
+    "/workspaces/{workspaceId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/CatalogProduct" },
+      "description": "Predefined warehouse product catalog"
+    },
+    "/workspaces/{workspaceId}/lots/{lotId}": {
+      "schema": { "$ref": "#/entities/CatalogLot" },
+      "description": "Predefined product lots"
+    },
+    "/workspaces/{workspaceId}/counts/{countId}": {
+      "schema": { "$ref": "#/entities/InventoryCount" },
+      "description": "Inventory count entries recorded online or synced from offline queue"
+    }
+  }
+}

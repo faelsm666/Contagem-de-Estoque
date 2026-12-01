@@ -1,0 +1,6 @@
+{
+  "name": "ContaEstoque Pro",
+  "description": "Aplicativo para contagem de estoque com validação rigorosa por catálogo, leitor de códigos de barras via câmera, modo offline com sincronização automática e relatórios de conferência.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
